@@ -1,0 +1,21 @@
+defmodule Day01.Test do
+  use ExUnit.Case
+  alias Puzzles.Day01.Solution
+
+  @example [57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76]
+
+  test "part 1 - clear N most frequent elements" do
+    assert Solution.part1(@example) == [57, 43, 76]
+  end
+
+  test "part 1 - empty list" do
+    assert Solution.part1([]) == []
+  end
+
+  test "part 1 - shorter input than expected number of output elements" do
+    assert Solution.part1([2, 6]) == [2, 6]
+  end
+
+  test "part 1 - "
+
+end
