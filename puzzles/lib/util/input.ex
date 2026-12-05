@@ -32,9 +32,13 @@ defmodule Input do
     |> Stream.map(&String.to_integer/1)
   end
 
-  @doc "Creates a standardized path to the input file identified by day and part"
-  def path(day, part) do
-    file = "part-#{part}.txt"
+  @doc "Creates a standardized path to the (test) input file identified by day and part."
+  def path(day, part, test_input \\ false) do
+    prefix = case test_input do
+      false -> "part"
+      true -> "test"
+    end
+    file = "#{prefix}-#{part}.txt"
     day_dir = "day-" <> String.pad_leading(Integer.to_string(day), 2, "0")
     Path.join([:code.priv_dir(:puzzles), "input", day_dir, file])
   end
