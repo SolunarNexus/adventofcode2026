@@ -22,9 +22,11 @@ erl_crash.dump
 # Ignore package tarball (built via "mix hex.build").
 puzzles-*.tar
 
+# Private input files excluding test inputs
 priv/**
 !priv/**/
 !priv/**/.gitkeep
 !priv/**/test*
 
+# Ignore IDE files used by IntelliJ
 .idea/*
