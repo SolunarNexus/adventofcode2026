@@ -1,24 +1,22 @@
 defmodule Puzzles.Solution.Day01 do
   alias Input
 
-  def find_n_most_occurring(path \\ Input.path(1, 1), n \\ 3)
-
-  def find_n_most_occurring(path, n) when is_binary(path) and is_integer(n) do
+  def part1(path \\ Input.path(1, 1), n \\ 3) do
     Input.integers!(path)
-    |> find_n_most_occurring(n)
+    |> find_first_n_occurring(n, :maximum)
+    |> Enum.product()
   end
 
-  def find_n_most_occurring(numbers, n) do
+  def find_n_most_occurring(numbers, n \\ 3) do
     numbers
-    |> top_counts(n)
-    |> Enum.map(&elem(&1, 0))
+    |> find_first_n_occurring(n, :maximum)
   end
 
   def find_n_least_occurring(path \\ Input.path(1, 1), n \\ 3)
 
   def find_n_least_occurring(path, n) when is_binary(path) and is_integer(n) do
     Input.integers!(path)
-    |> find_n_least_occurring(n)
+    |> find_first_n_occurring(n, :minimum)
   end
 
   def find_n_least_occurring(numbers, n) do
@@ -27,12 +25,16 @@ defmodule Puzzles.Solution.Day01 do
     |> Enum.map(&elem(&1, 0))
   end
 
-  defp top_counts(numbers, n) do
+  defp find_first_n_occurring(numbers, n, occurrence) do
     numbers
     |> Enum.frequencies()
-    |> Enum.sort_by(fn {_num, count} -> count end, :desc)
+    |> Enum.sort_by(fn {_num, count} -> count end, sort_order(occurrence))
     |> Enum.take(n)
+    |> Enum.map(&elem(&1, 0))
   end
+
+  defp sort_order(:minimum), do: :asc
+  defp sort_order(:maximum), do: :desc
 
   defp least_counts(numbers, n) do
     numbers
