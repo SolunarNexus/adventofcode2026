@@ -30,3 +30,5 @@ priv/**
 
 # Ignore IDE files used by IntelliJ
 .idea/*
+
+mix.lock

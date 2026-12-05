@@ -1,15 +1,22 @@
 defmodule Puzzles.Solution.Day01 do
-  alias Input
+  alias Puzzles.Input
+  use Puzzles.Solution
 
-  def part1(path \\ Input.path(1, 1), n \\ 3) do
+  @moduledoc "Solution for the first day of Advent of Code 2026 @https://adventofcode.com/2026/day/1"
+
+  @impl true
+  def part1(path, n \\ 3) do
     Input.integers!(path)
     |> find_first_n_occurring(n, :maximum)
+    |> log("most #{n} occurring numbers")
     |> Enum.product()
   end
 
-  def part2(path \\ Input.path(1, 1), n \\ 3) do
+  @impl true
+  def part2(path, n \\ 3) do
     Input.integers!(path)
     |> find_first_n_occurring(n, :minimum)
+    |> log("least #{n} occurring numbers")
     |> Enum.product()
   end
 
