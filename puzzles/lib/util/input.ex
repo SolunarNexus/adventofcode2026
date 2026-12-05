@@ -36,6 +36,6 @@ defmodule Input do
   def path(day, part) do
     file = "part-#{part}.txt"
     day_dir = "day-" <> String.pad_leading(Integer.to_string(day), 2, "0")
-    Path.join([:code.priv_dir(:puzzles), "inputs", day_dir, file])
+    Path.join([:code.priv_dir(:puzzles), "input", day_dir, file])
   end
 end
