@@ -20,17 +20,7 @@ defmodule Puzzles.Solution.Day01 do
     |> Enum.product()
   end
 
-  def find_n_most_occurring(numbers, n \\ 3) do
-    numbers
-    |> find_first_n_occurring(n, :maximum)
-  end
-
-  def find_n_least_occurring(numbers, n \\ 3) do
-    numbers
-    |> find_first_n_occurring(n, :minimum)
-  end
-
-  defp find_first_n_occurring(numbers, n, occurrence) do
+  def find_first_n_occurring(numbers, n, occurrence) do
     numbers
     |> Enum.frequencies()
     |> Enum.sort_by(fn {_num, count} -> count end, sort_order(occurrence))
