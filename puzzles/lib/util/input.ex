@@ -32,6 +32,7 @@ defmodule Input do
     |> Stream.map(&String.to_integer/1)
   end
 
+  @doc "Creates a standardized path to the input file identified by day and part"
   def path(day, part) do
     file = "part-#{part}.txt"
     day_dir = "day-" <> String.pad_leading(Integer.to_string(day), 2, "0")
