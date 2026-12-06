@@ -28,12 +28,21 @@ defmodule Puzzles.MixProject do
     ]
   end
 
+  def cli do
+    [
+      preferred_envs: [
+        check: :test
+      ]
+    ]
+  end
+
   defp aliases do
     [
       check: [
         "format --check-formatted",
         "compile --warnings-as-errors",
-        "credo --strict"
+        "credo --strict",
+        "test"
       ]
     ]
   end
