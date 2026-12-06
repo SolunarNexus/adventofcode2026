@@ -16,7 +16,7 @@ defmodule Puzzles.Solution.Day03 do
     |> find_forest_squares(include_rotated: true)
   end
 
-   @doc """
+  @doc """
   Counts the squares whose four corners are all trees (`#`).
 
   `forest` is a list of rows, as returned by `Puzzles.Input.lines!/1`.
