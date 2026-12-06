@@ -28,11 +28,11 @@ defmodule Puzzles.Solution.Day02 do
   def follow_program(program, position \\ 0)
   def follow_program("", position), do: position
 
-  def follow_program(<<color :: utf8, rest :: binary>>, position),
-      do: follow_program(rest, walk_to_waypoint(color, position + 1))
+  def follow_program(<<color::utf8, rest::binary>>, position),
+    do: follow_program(rest, walk_to_waypoint(color, position + 1))
 
   defp walk_to_waypoint(color, _) when color not in @waypoint_list,
-       do: raise(ArgumentError, message: "Invalid waypoint provided: #{<<color :: utf8>>}")
+    do: raise(ArgumentError, message: "Invalid waypoint provided: #{<<color::utf8>>}")
 
   defp walk_to_waypoint(color, position)
        when elem(@waypoints, rem(position, tuple_size(@waypoints))) == color,
@@ -53,7 +53,7 @@ defmodule Puzzles.Solution.Day02 do
   defp waypoint_rank(?r), do: tuple_size(@waypoints)
 
   defp waypoint_rank(color),
-       do:
-         Enum.find_index(@waypoint_list, &(&1 == color)) ||
-           raise(ArgumentError, message: "Invalid waypoint provided: #{<<color :: utf8>>}")
+    do:
+      Enum.find_index(@waypoint_list, &(&1 == color)) ||
+        raise(ArgumentError, message: "Invalid waypoint provided: #{<<color::utf8>>}")
 end

@@ -65,5 +65,5 @@ defmodule Day02.Test do
   defp permutations([]), do: [[]]
 
   defp permutations(list),
-       do: for(x <- Enum.uniq(list), rest <- permutations(list -- [x]), do: [x | rest])
+    do: for(x <- Enum.uniq(list), rest <- permutations(list -- [x]), do: [x | rest])
 end
