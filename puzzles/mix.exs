@@ -31,17 +31,22 @@ defmodule Puzzles.MixProject do
   def cli do
     [
       preferred_envs: [
-        check: :test
+        sanity_check: :test,
+        verify: :test
       ]
     ]
   end
 
   defp aliases do
     [
-      check: [
+      sanity_check: [
         "format --check-formatted",
         "compile --warnings-as-errors",
-        "credo --strict",
+        "credo --strict"
+      ],
+      verify: [
+        "format",
+        "sanity_check",
         "test"
       ]
     ]
