@@ -16,6 +16,20 @@ defmodule Puzzles.Solution.Day03 do
     |> find_forest_squares(include_rotated: true)
   end
 
+   @doc """
+  Counts the squares whose four corners are all trees (`#`).
+
+  `forest` is a list of rows, as returned by `Puzzles.Input.lines!/1`.
+
+  Every pair of trees is tried as one side of a square. The side is rotated
+  by 90° to locate the two remaining corners. To count each square exactly
+  once, only sides pointing right (`dx > 0`) and not upward (`dy >= 0`) are used.
+
+  ## Options
+
+    * `:include_rotated` - when `true`, also counts tilted squares, not just
+      those aligned with the grid. Defaults to `false`.
+  """
   def find_forest_squares(forest, opts \\ []) do
     include_rotated? = Keyword.get(opts, :include_rotated, false)
     trees = tree_positions(forest)
