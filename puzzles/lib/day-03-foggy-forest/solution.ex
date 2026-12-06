@@ -17,7 +17,7 @@ defmodule Puzzles.Solution.Day03 do
   end
 
   def find_forest_squares(forest, opts \\ []) do
-    rotated? = Keyword.get(opts, :include_rotated, false)
+    include_rotated? = Keyword.get(opts, :include_rotated, false)
     trees = tree_positions(forest)
 
     Enum.count(
@@ -25,7 +25,7 @@ defmodule Puzzles.Solution.Day03 do
           {a, b} <- trees,
           dx = a - x,
           dy = b - y,
-          dx > 0 and (dy == 0 or (rotated? and dy > 0)),
+          dx > 0 and (dy == 0 or (include_rotated? and dy > 0)),
           MapSet.member?(trees, {a - dy, b + dx}),
           MapSet.member?(trees, {x - dy, y + dx}),
           do: 1
