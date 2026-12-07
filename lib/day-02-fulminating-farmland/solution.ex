@@ -1,6 +1,6 @@
-defmodule Puzzles.Solution.Day02 do
-  use Puzzles.Solution
-  alias Puzzles.Input
+defmodule Solution.Day02 do
+  use Solution
+  alias Util.Input
 
   @moduledoc "Solution for the second day of Advent of Code 2026 @https://adventofcode.com/2026/day/2"
 

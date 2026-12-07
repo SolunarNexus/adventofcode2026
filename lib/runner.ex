@@ -1,5 +1,5 @@
-defmodule Puzzles.Runner do
-  alias Puzzles.Input
+defmodule Runner do
+  alias Util.Input
 
   @moduledoc "Runs the solution for specific day."
 
@@ -16,7 +16,7 @@ defmodule Puzzles.Runner do
   end
 
   defp module_for(day) do
-    module = Module.concat(Puzzles.Solution, "Day" <> String.pad_leading("#{day}", 2, "0"))
+    module = Module.concat(Solution, "Day" <> String.pad_leading("#{day}", 2, "0"))
 
     case Code.ensure_loaded(module) do
       {:module, ^module} -> module

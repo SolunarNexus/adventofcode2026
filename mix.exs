@@ -1,9 +1,9 @@
-defmodule Puzzles.MixProject do
+defmodule MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :puzzles,
+      app: :advent_of_code_2026,
       version: "0.1.0",
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,

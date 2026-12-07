@@ -1,4 +1,4 @@
-defmodule Puzzles.Input do
+defmodule Util.Input do
   @moduledoc "Helpers for loading puzzle/test input from files."
 
   @doc "Reads the whole file as a string."
@@ -42,6 +42,6 @@ defmodule Puzzles.Input do
 
     file = "#{prefix}-#{part}.txt"
     day_dir = "day-" <> String.pad_leading(Integer.to_string(day), 2, "0")
-    Path.join([:code.priv_dir(:puzzles), "input", day_dir, file])
+    Path.join([:code.priv_dir(:advent_of_code_2026), "input", day_dir, file])
   end
 end

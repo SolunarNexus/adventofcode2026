@@ -31,4 +31,17 @@ erl_crash.dump
 # Language Server temporary files.
 .elixir_ls/
 
+# Ignore IDE files used by IntelliJ
 .idea/*
+*iml
+
+# Ignore package tarball (built via "mix hex.build").
+puzzles-*.tar
+
+# Private input files excluding test inputs
+priv/**
+!priv/**/
+!priv/**/.gitkeep
+!priv/**/test*
+
+mix.lock

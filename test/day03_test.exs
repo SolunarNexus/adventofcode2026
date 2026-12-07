@@ -1,19 +1,19 @@
 defmodule Day03.Test do
   use ExUnit.Case
-  alias Puzzles.Input
-  alias Puzzles.Solution.Day03
+  import Solution.Day03
+  alias Util.Input
 
   @moduletag :capture_log
 
-  doctest Day03
+  doctest Solution.Day03
 
   test "module exists" do
-    assert is_list(Day03.module_info())
+    assert is_list(Solution.Day03.module_info())
   end
 
   test "should find all forest squares" do
     for {forest, expected} <- Enum.zip(forests(1..10), [1, 1, 1, 1, 2, 2, 2, 2, 5, 30]) do
-      actual = Day03.find_forest_squares(forest)
+      actual = find_forest_squares(forest)
 
       assert_square_counts(forest, actual, expected)
     end
@@ -21,7 +21,7 @@ defmodule Day03.Test do
 
   test "should find all forest squares including rotated ones" do
     for {forest, expected} <- Enum.zip(forests(11..15), [1, 1, 1, 6, 6]) do
-      actual = Day03.find_forest_squares(forest, include_rotated: true)
+      actual = find_forest_squares(forest, include_rotated: true)
 
       assert_square_counts(forest, actual, expected)
     end

@@ -1,6 +1,6 @@
-defmodule Puzzles.Solution.Day03 do
-  use Puzzles.Solution
-  alias Puzzles.Input
+defmodule Solution.Day03 do
+  use Solution
+  alias Util.Input
 
   @moduledoc "Solution for the third day of Advent of Code 2026 @https://adventofcode.com/2026/day/3"
 
@@ -19,7 +19,7 @@ defmodule Puzzles.Solution.Day03 do
   @doc """
   Counts the squares whose four corners are all trees (`#`).
 
-  `forest` is a list of rows, as returned by `Puzzles.Input.lines!/1`.
+  `forest` is a list of rows, as returned by `Util.Input.lines!/1`.
 
   Every pair of trees is tried as one side of a square. The side is rotated
   by 90° to locate the two remaining corners. To count each square exactly
