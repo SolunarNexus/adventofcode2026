@@ -11,6 +11,13 @@ defmodule Puzzles.Solution.Day04 do
     |> Enum.sum()
   end
 
+  def part2(path) do
+    path
+    |> Input.lines!()
+    |> Enum.join()
+    |> min_period()
+  end
+
   @doc """
   Returns the length of the shortest instruction list that prints `barcode`.
 
