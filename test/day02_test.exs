@@ -1,12 +1,13 @@
 defmodule Day02.Test do
   use ExUnit.Case
-  alias Puzzles.Solution.Day02
-  import Puzzles.Solution.Day02
+  import Solution.Day02
 
   @moduletag :capture_log
 
+  doctest Solution.Day02
+
   test "module exists" do
-    assert is_list(Day02.module_info())
+    assert is_list(Solution.Day02.module_info())
   end
 
   test "should follow to the closest accessible waypoint" do

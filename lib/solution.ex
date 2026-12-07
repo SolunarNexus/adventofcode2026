@@ -1,4 +1,4 @@
-defmodule Puzzles.Solution do
+defmodule Solution do
   @moduledoc "Contract every day solution module follows."
 
   @callback part1(path :: term()) :: term()
@@ -8,8 +8,8 @@ defmodule Puzzles.Solution do
 
   defmacro __using__(_opts) do
     quote do
-      @behaviour Puzzles.Solution
-      import Puzzles.Solution, only: [log: 2]
+      @behaviour Solution
+      import Solution, only: [log: 2]
     end
   end
 
