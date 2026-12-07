@@ -4,7 +4,7 @@ defmodule Puzzles.Solution do
   @callback part1(path :: term()) :: term()
   @callback part2(path :: term()) :: term()
 
-  @optional_callbacks part2: 1
+  @optional_callbacks part1: 1, part2: 1
 
   defmacro __using__(_opts) do
     quote do
