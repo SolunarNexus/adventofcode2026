@@ -32,19 +32,21 @@ defmodule Solution.Day05 do
   Expands the set of values one press at a time. Different sequences that reach
   the same value merge, and a value already seen is not expanded again.
   """
-  def reachable(buttons, presses \\ 3) do
-    {seen, _frontier} =
-      Enum.reduce_while(1..presses//1, {MapSet.new([0]), MapSet.new([0])}, fn _,
-                                                                              {seen, frontier} ->
-        next = for v <- frontier, b <- buttons, into: MapSet.new(), do: press(b, v)
-        new = MapSet.difference(next, seen)
+  def reachable(buttons, presses \\ 3, seen \\ MapSet.new([0]), frontier \\ MapSet.new([0])) do
+    Enum.reduce_while(1..presses//1, {seen, frontier}, fn _, {seen, frontier} ->
+      expansion = expand(buttons, seen, frontier)
 
-        if MapSet.size(new) == 0,
-          do: {:halt, {seen, new}},
-          else: {:cont, {MapSet.union(seen, new), new}}
-      end)
+      if MapSet.size(elem(expansion, 1)) == 0,
+        do: {:halt, expansion},
+        else: {:cont, expansion}
+    end)
+    |> elem(0)
+  end
 
-    seen
+  def expand(buttons, seen, frontier) do
+    next = for v <- frontier, b <- buttons, into: MapSet.new(), do: press(b, v)
+    new = MapSet.difference(next, seen)
+    {MapSet.union(seen, new), new}
   end
 
   @doc """
