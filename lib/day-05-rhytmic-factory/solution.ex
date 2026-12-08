@@ -9,7 +9,15 @@ defmodule Solution.Day05 do
     path
     |> Input.read!()
     |> buttons()
-    |> reachable(3)
+    |> reachable_within()
+    |> Enum.sum()
+  end
+
+  def part2(path) do
+    path
+    |> Input.read!()
+    |> buttons
+    |> reachable_all()
     |> Enum.sum()
   end
 
@@ -27,24 +35,47 @@ defmodule Solution.Day05 do
   defp parse_button(digit), do: {:append, String.to_integer(digit)}
 
   @doc """
-  Returns every distinct value of button combinations reachable from `0` with at most `presses` presses.
+  Returns every distinct value of button combinations reachable from `0` withhin at most `presses` presses.
 
   Expands the set of values one press at a time. Different sequences that reach
   the same value merge, and a value already seen is not expanded again.
   """
-  def reachable(buttons, presses \\ 3, seen \\ MapSet.new([0]), frontier \\ MapSet.new([0])) do
+  def reachable_within(
+        buttons,
+        presses \\ 3,
+        seen \\ MapSet.new([0]),
+        frontier \\ MapSet.new([0])
+      ) do
     Enum.reduce_while(1..presses//1, {seen, frontier}, fn _, {seen, frontier} ->
-      expansion = expand(buttons, seen, frontier)
+      expansion = {_, frontier} = expand(buttons, seen, frontier)
 
-      if MapSet.size(elem(expansion, 1)) == 0,
+      if MapSet.size(frontier) == 0,
         do: {:halt, expansion},
         else: {:cont, expansion}
     end)
     |> elem(0)
   end
 
+  def reachable_all(buttons, seen \\ MapSet.new([0]), frontier \\ MapSet.new([0])) do
+    if Enum.empty?(frontier) do
+      seen
+    else
+      {seen, frontier} = expand(buttons, seen, frontier)
+      reachable_all(buttons, seen, frontier)
+    end
+  end
+
   def expand(buttons, seen, frontier) do
-    next = for v <- frontier, b <- buttons, into: MapSet.new(), do: press(b, v)
+    next =
+      for(
+        v <- frontier,
+        b <- buttons,
+        into: MapSet.new(),
+        do: press(b, v)
+      )
+      |> Enum.filter(&(Integer.digits(&1) |> length() <= 4))
+      |> MapSet.new()
+
     new = MapSet.difference(next, seen)
     {MapSet.union(seen, new), new}
   end

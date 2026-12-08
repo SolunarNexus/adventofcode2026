@@ -1,9 +1,10 @@
 defmodule Day05.Test do
   use ExUnit.Case
   import Solution.Day05
-  alias Util.Input
 
   @moduletag :capture_log
+  # [9] [*9] [/2] [1->9] [oct] [bksp]
+  @buttons [{:append, 9}, {:mul, 9}, {:div, 2}, {:replace, "1", "9"}, :oct, :bksp]
 
   doctest Solution.Day05
 
@@ -44,10 +45,14 @@ defmodule Day05.Test do
   end
 
   test "zero presses reach only 0" do
-    assert reachable([{:append, 9}], 0) |> Enum.sum() == 0
+    assert reachable_within([{:append, 9}], 0) |> Enum.sum() == 0
   end
 
-  test "all distinct numbers are reached" do
-    assert part1(Input.path(5, 1, true)) == 4268
+  test "all possible numbers reachable within 3 presses" do
+    assert reachable_within(@buttons) |> Enum.sum() == 4268
+  end
+
+  test "all possible numbers with max 4 digits are returned (unlimited presses)" do
+    assert reachable_all(@buttons) |> Enum.sum() == 35_332_647
   end
 end
