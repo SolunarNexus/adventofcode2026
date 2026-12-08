@@ -49,6 +49,21 @@ defmodule Util.Input do
   defp parse_button(<<a, "->", b>>), do: {:replace, <<a>>, <<b>>}
   defp parse_button(digit), do: {:append, String.to_integer(digit)}
 
+  @doc "Parses the input and creates an undirected graph `%{id => MapSet of neighbours}`."
+  def graph!(path) do
+    path
+    |> lines!()
+    |> Enum.flat_map(&edges/1)
+    |> Enum.reduce(%{}, fn {a, b}, acc ->
+      Map.update(acc, a, MapSet.new([b]), &MapSet.put(&1, b))
+    end)
+  end
+
+  defp edges(line) do
+    [id | neighbours] = line |> String.split(["-", ","]) |> Enum.map(&String.to_integer/1)
+    Enum.flat_map(neighbours, &[{id, &1}, {&1, id}])
+  end
+
   @doc "Creates a standardized path to the (test) input file identified by day and part."
   def path(day, part, test_input \\ false) do
     prefix =
