@@ -33,10 +33,7 @@ erl_crash.dump
 
 # Ignore IDE files used by IntelliJ
 .idea/*
-*iml
-
-# Ignore package tarball (built via "mix hex.build").
-puzzles-*.tar
+*.iml
 
 # Private input files excluding test inputs
 priv/**
