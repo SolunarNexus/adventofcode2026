@@ -32,6 +32,23 @@ defmodule Util.Input do
     |> Stream.map(&String.to_integer/1)
   end
 
+  @pattern ~r/\[([^\]]+)\]/
+  @doc "Parses an input for Aoc Day 5."
+  def buttons!(path) do
+    line = read!(path)
+
+    @pattern
+    |> Regex.scan(line, capture: :all_but_first)
+    |> Enum.map(fn [label] -> parse_button(label) end)
+  end
+
+  defp parse_button("bksp"), do: :bksp
+  defp parse_button("oct"), do: :oct
+  defp parse_button("*" <> n), do: {:mul, String.to_integer(n)}
+  defp parse_button("/" <> n), do: {:div, String.to_integer(n)}
+  defp parse_button(<<a, "->", b>>), do: {:replace, <<a>>, <<b>>}
+  defp parse_button(digit), do: {:append, String.to_integer(digit)}
+
   @doc "Creates a standardized path to the (test) input file identified by day and part."
   def path(day, part, test_input \\ false) do
     prefix =
