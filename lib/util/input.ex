@@ -79,7 +79,7 @@ defmodule Util.Input do
     end)
   end
 
-  defp instruction_patterns() do
+  defp instruction_patterns do
     [
       {~r/^(\w+) is at (\d+),(\d+)$/,
        fn [name, x, y] -> {:at, name, String.to_integer(x), String.to_integer(y)} end},
