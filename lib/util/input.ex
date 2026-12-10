@@ -64,7 +64,7 @@ defmodule Util.Input do
     Enum.flat_map(neighbours, &[{id, &1}, {&1, id}])
   end
 
-  def locations!(path) do
+  def instructions!(path) do
     path
     |> lines!()
     |> Enum.map(&instruction(&1))
@@ -81,9 +81,12 @@ defmodule Util.Input do
 
   defp instruction_patterns() do
     [
-      {~r/^(\w+) is at (\d+),(\d+)$/, fn [name, x, y] -> {:at, name, x, y} end},
+      {~r/^(\w+) is at (\d+),(\d+)$/,
+       fn [name, x, y] -> {:at, name, String.to_integer(x), String.to_integer(y)} end},
       {~r/^(\w+) is ([+|-]?\d+),([+|-]?\d+) from (\w+)$/,
-       fn [src, dx, dy, dest] -> {:from, dest, src, dx, dy} end},
+       fn [dest, dx, dy, from] ->
+         {:from, dest, from, String.to_integer(dx), String.to_integer(dy)}
+       end},
       {~r/^(\w+) is between (\w+) and (\w+)$/, fn [middle, a, b] -> {:between, middle, a, b} end}
     ]
   end
