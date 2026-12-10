@@ -1,7 +1,14 @@
 defmodule Solution.Day07 do
   use Solution
+  alias Util.Input
 
   @moduledoc "Solution for the seventh day of Advent of Code 2026 @https://adventofcode.com/2026/day/7"
+
+  def part1(path) do
+    path
+    |> Input.instructions!()
+    |> find_location("SHOVEL")
+  end
 
   def find_location(instructions, key) do
     instr = find_instruction(instructions, key)
