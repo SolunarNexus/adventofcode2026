@@ -52,15 +52,15 @@ defmodule Day07.Test do
   test "should find the non-trivial location" do
     instructions = %{
       "SHOVEL" => {:between, "SHOVEL", "F", "C"},
-      "F" => {:at, "F", 9960, 13817},
+      "F" => {:at, "F", 9960, 13_817},
       "C" => {:from, "C", "D", -91, 60},
       "D" => {:between, "D", "E", "B"},
-      "E" => {:at, "E", 10379, 13888},
+      "E" => {:at, "E", 10_379, 13_888},
       "B" => {:from, "B", "A", 17, -161},
-      "A" => {:at, "A", 10606, 13707},
+      "A" => {:at, "A", 10_606, 13_707},
       "G" => {:from, "G", "H", 0, 0}
     }
 
-    assert find_location(instructions, "SHOVEL") == {10185, 13797}
+    assert find_location(instructions, "SHOVEL") == {10_185, 13_797}
   end
 end
