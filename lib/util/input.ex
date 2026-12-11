@@ -64,6 +64,33 @@ defmodule Util.Input do
     Enum.flat_map(neighbours, &[{id, &1}, {&1, id}])
   end
 
+  def instructions!(path) do
+    path
+    |> lines!()
+    |> Enum.map(&instruction(&1))
+  end
+
+  defp instruction(line) do
+    Enum.find_value(instruction_patterns(), :unknown, fn {pattern, handler} ->
+      case Regex.run(pattern, line, capture: :all_but_first) do
+        nil -> nil
+        groups -> handler.(groups)
+      end
+    end)
+  end
+
+  defp instruction_patterns do
+    [
+      {~r/^(\w+) is at (\d+),(\d+)$/,
+       fn [name, x, y] -> {:at, name, String.to_integer(x), String.to_integer(y)} end},
+      {~r/^(\w+) is ([+|-]?\d+),([+|-]?\d+) from (\w+)$/,
+       fn [dest, dx, dy, from] ->
+         {:from, dest, from, String.to_integer(dx), String.to_integer(dy)}
+       end},
+      {~r/^(\w+) is between (\w+) and (\w+)$/, fn [middle, a, b] -> {:between, middle, a, b} end}
+    ]
+  end
+
   @doc "Creates a standardized path to the (test) input file identified by day and part."
   def path(day, part, test_input \\ false) do
     prefix =
