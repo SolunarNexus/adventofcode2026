@@ -6,6 +6,14 @@ defmodule Day08.Test do
 
   doctest Solution.Day08
 
+  # First 71 characters of the expanded "abcde" seed
+  @expanded_abcde "abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc"
+
+  # Builds the first `count` characters of the expanded `seed`
+  defp expand(seed, count) do
+    for position <- 0..(count - 1)//1, into: "", do: seed_char_at(seed, position)
+  end
+
   test "module exists" do
     assert is_list(Solution.Day08.module_info())
   end
@@ -16,39 +24,55 @@ defmodule Day08.Test do
     assert generate_password(params) == "dceacbed"
   end
 
-  test "should return seed unchanged when it is longer than length" do
-    assert expand_seed("abcde", 4) == "abcde"
-    assert expand_seed("a", 0) == "a"
+  test "should generate password at huge offset" do
+    params = %{:seed => "bvdhtkmq", :offset => 100_000_000_001_351, :length => 16}
+
+    assert generate_password(params) == "qtktvdbqmkhtvdbq"
+  end
+
+  test "should return seed characters for positions inside the seed" do
+    for {char, position} <- Enum.with_index(String.graphemes("abcde")) do
+      assert seed_char_at("abcde", position) == char
+    end
   end
 
   test "should append first character on first step" do
-    assert expand_seed("abcde", 5) == "abcdea"
+    assert seed_char_at("abcde", 5) == "a"
   end
 
   test "should append reversed slices of growing size" do
     seed = "abcde"
     expansions = ["a", "acb", "acbedc", "acbedccaed", "acbedccaedebcaecdebca"]
-    lengths = [5, 6, 8, 12, 20]
 
-    for {expansion, length} <- Enum.zip(expansions, lengths) do
-      result = expand_seed(seed, length)
+    for expansion <- expansions do
+      expected = seed <> expansion
 
-      assert result == seed <> expansion
-      assert String.starts_with?(result, seed)
-      assert String.length(result) > length
+      assert expand(seed, String.length(expected)) == expected
     end
   end
 
+  test "should match known expansion at every position" do
+    assert expand("abcde", String.length(@expanded_abcde)) == @expanded_abcde
+  end
+
   test "should expand single character seed" do
-    assert expand_seed("a", 1) == "aa"
-    assert expand_seed("a", 5) == "aaaaaa"
+    assert expand("a", 6) == "aaaaaa"
+    assert seed_char_at("a", 100_000_000_000_000) == "a"
   end
 
   test "should expand two character seed" do
-    assert expand_seed("ab", 5) == "abaabbaa"
+    assert expand("ab", 8) == "abaabbaa"
   end
 
-  test "should expand empty string into an empty string" do
-    assert expand_seed("", 3) == ""
+  test "should return empty string for empty seed" do
+    assert seed_char_at("", 3) == ""
+    assert seed_char_at("", 10) == ""
+  end
+
+  test "should resolve huge positions quickly" do
+    char = seed_char_at("abcde", 100_000_000_000_000)
+
+    assert String.contains?("abcde", char)
+    assert String.length(char) == 1
   end
 end
