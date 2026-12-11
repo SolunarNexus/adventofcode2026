@@ -91,6 +91,16 @@ defmodule Util.Input do
     ]
   end
 
+  def password_params!(path) do
+    path
+    |> lines!()
+    |> Map.new(&password_param(&1))
+  end
+
+  defp password_param("Seed: " <> seed), do: {:seed, seed}
+  defp password_param("Password start: " <> offset), do: {:offset, String.to_integer(offset)}
+  defp password_param("Password length: " <> length), do: {:length, String.to_integer(length)}
+
   @doc "Creates a standardized path to the (test) input file identified by day and part."
   def path(day, part, test_input \\ false) do
     prefix =
