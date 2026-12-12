@@ -34,6 +34,21 @@ defmodule Day09.Test do
     LJLJL----J
   )
 
+  @small_repaired ~w(F-7#F7 L7|FJ| FJLJFJ L7F7L7 FJ|L7| L-J#LJ)
+
+  @large_repaired ~w(
+    F7F-7F7F-7
+    |||FJ||L7|
+    ||||FJL-J|
+    |LJLJF---J
+    L--7#L---7
+    F--JF-7F7|
+    |F7#L7||||
+    |||F7|LJLJ
+    |||||L---7
+    LJLJL----J
+  )
+
   test "module exists" do
     assert is_list(Solution.Day09.module_info())
   end
@@ -78,5 +93,35 @@ defmodule Day09.Test do
 
   test "should weight position by row and column" do
     assert print_time(%{{25, 2} => "J"}) == 26_338
+  end
+
+  test "should repair tiny board into a loop" do
+    assert repair_loop(Input.to_grid(~w(.. ..))) == Input.to_grid(~w(F7 LJ))
+  end
+
+  test "should keep already repaired board unchanged" do
+    grid = Input.to_grid(~w(F-7 |#| L-J))
+
+    assert repair_loop(grid) == grid
+  end
+
+  test "should repair small example into a single loop" do
+    grid = Input.grid!(Input.path(9, 1, true))
+
+    assert repair_loop(grid) == Input.to_grid(@small_repaired)
+  end
+
+  test "should repair large example into a single loop" do
+    assert repair_loop(Input.to_grid(@large_example)) == Input.to_grid(@large_repaired)
+  end
+
+  test "should compute print time of repaired small example" do
+    grid = Input.grid!(Input.path(9, 1, true))
+
+    assert grid |> repair_loop() |> print_time() == 662_985
+  end
+
+  test "should compute print time of repaired large example" do
+    assert @large_example |> Input.to_grid() |> repair_loop() |> print_time() == 2_663_193
   end
 end
