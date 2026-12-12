@@ -101,6 +101,21 @@ defmodule Util.Input do
   defp password_param("Password start: " <> offset), do: {:offset, String.to_integer(offset)}
   defp password_param("Password length: " <> length), do: {:length, String.to_integer(length)}
 
+  @doc "Parses a character grid into a map `%{{row, col} => char}`."
+  def grid!(path) do
+    path
+    |> lines!()
+    |> to_grid()
+  end
+
+  @doc "Turns grid lines into a map `%{{row, col} => char}`."
+  def to_grid(lines) do
+    for {line, row} <- Enum.with_index(lines),
+        {char, col} <- Enum.with_index(String.graphemes(line)),
+        into: %{},
+        do: {{row, col}, char}
+  end
+
   @doc "Creates a standardized path to the (test) input file identified by day and part."
   def path(day, part, test_input \\ false) do
     prefix =
