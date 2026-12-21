@@ -116,6 +116,31 @@ defmodule Util.Input do
         do: {{row, col}, char}
   end
 
+  def robot_groups!(path) do
+    path
+    |> read!()
+    |> String.split("\n\n", trim: true)
+    |> Enum.map(&parse_robot_group(&1))
+  end
+
+  def parse_robot_group(area) do
+    area =
+      area
+      |> String.split("\n", trim: true)
+      |> Enum.map(&String.graphemes/1)
+
+    cells =
+      for {line, row} <- Enum.with_index(area),
+          {char, col} <- Enum.with_index(line),
+          char in ["@", "S"],
+          do: {char, {row, col}}
+
+    robots = for {"@", pos} <- cells, do: pos
+    shelters = for {"S", pos} <- cells, do: pos
+
+    {{:robots, robots}, {:shelters, shelters}, {:area, area}}
+  end
+
   @doc "Creates a standardized path to the (test) input file identified by day and part."
   def path(day, part, test_input \\ false) do
     prefix =
