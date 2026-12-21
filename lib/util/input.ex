@@ -136,9 +136,8 @@ defmodule Util.Input do
           do: {{row, col}, char}
 
     robots = for {pos, "@"} <- cells, do: pos
-    shelters = for {pos, "S"} <- cells, do: pos
 
-    %{:robots => robots, :shelters => shelters, :area => cells}
+    %{:robots => robots, :area => cells}
   end
 
   @doc "Creates a standardized path to the (test) input file identified by day and part."
