@@ -132,13 +132,13 @@ defmodule Util.Input do
     cells =
       for {line, row} <- Enum.with_index(area),
           {char, col} <- Enum.with_index(line),
-          char in ["@", "S"],
-          do: {char, {row, col}}
+          into: %{},
+          do: {{row, col}, char}
 
-    robots = for {"@", pos} <- cells, do: pos
-    shelters = for {"S", pos} <- cells, do: pos
+    robots = for {pos, "@"} <- cells, do: pos
+    shelters = for {pos, "S"} <- cells, do: pos
 
-    {{:robots, robots}, {:shelters, shelters}, {:area, area}}
+    %{:robots => robots, :shelters => shelters, :area => cells}
   end
 
   @doc "Creates a standardized path to the (test) input file identified by day and part."
